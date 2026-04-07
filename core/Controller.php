@@ -40,7 +40,7 @@ class Controller
     {
         // Forcer l'écriture de la session avant la redirection
         session_write_close();
-        header("Location: " . APP_URL . $path);
+        header("Location: " . APP_URL . ltrim($path, '/'));
         exit();
     }
 }

@@ -56,7 +56,7 @@ class AccountController extends Controller
                 $_SESSION['message_type'] = "error";
             }
             
-            $this->redirect('/account');
+            $this->redirect('account');
             return;
         }
         
@@ -107,7 +107,7 @@ class AccountController extends Controller
                 $_SESSION['message_type'] = "error";
             }
             
-            $this->redirect('/account');
+            $this->redirect('account');
             return;
         }
         
@@ -151,7 +151,7 @@ class AccountController extends Controller
                 $_SESSION['message_type'] = "error";
             }
             
-            $this->redirect('/account');
+            $this->redirect('account');
             return;
         }
         
