@@ -67,7 +67,7 @@
                         <?php if($product['image_article'] == null):?>
                             <img src="/admin/ressources/default_images/boutique.png" alt="Image de l'article" />
                         <?php else:?>
-                            <img src="/api/files/<?php echo $product['image_article']; ?>" alt="Image de l'article" />
+                            <img src="<?= APP_URL ?>uploads/<?php echo $product['image_article']; ?>" alt="Image de l'article" />
                         <?php endif?>
                         <h3 title="<?= htmlspecialchars($product['nom_article']) ?>">
                             <?= htmlspecialchars($product['nom_article']) ?>

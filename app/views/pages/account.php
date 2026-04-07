@@ -35,7 +35,7 @@
                     <?php if($infoUser['pp_membre'] == null):?>
                         <img src="/admin/ressources/default_images/user.jpg" alt="Photo de profil de l'utilisateur" />
                     <?php else:?>
-                        <img src="/api/files/<?php echo $infoUser['pp_membre']; ?>" alt="Photo de profil de l'utilisateur" />
+                        <img src="<?= APP_URL ?>uploads/<?php echo $infoUser['pp_membre']; ?>" alt="Photo de profil de l'utilisateur" />
                     <?php endif?>
                 </label>
 
@@ -58,7 +58,7 @@
                 <?php if($infoUser['image_grade'] == null):?>
                     <img src="/admin/ressources/default_images/grade.webp" alt="Image du grade" />
                 <?php else:?>
-                    <img src="/api/files/<?php echo $infoUser['image_grade']; ?>" alt="Illustration du grade de l'utilisateur" />
+                    <img src="<?= APP_URL ?>uploads/<?php echo $infoUser['image_grade']; ?>" alt="Illustration du grade de l'utilisateur" />
                 <?php endif?>
             <?php endif; ?>
         </div>
