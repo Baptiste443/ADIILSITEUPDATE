@@ -21,7 +21,7 @@
 
 <div>
     <button id="cart-button">
-        <a href="/events/details/<?php echo $eventid ?>">
+        <a href="<?= APP_URL ?>events/details/<?php echo $eventid ?>">
             <img src="/assets/fleche_retour.png" alt="Flèche de retour">
             Retourner à l'évènement
         </a>
@@ -66,7 +66,7 @@
         </select><br><br>
         
         <div id="carte_credit" class="mode_paiement_fields">
-            <form method="POST" action="/events/subscribe">
+            <form method="POST" action="<?= APP_URL ?>events/subscribe">
                 <input type="hidden" name="eventid" value="<?= $eventid ?>">
                 <input type="hidden" name="price" value="<?= $priceWithReduction ?>">
 
@@ -84,7 +84,7 @@
         </div>
         
         <div id="paypal" class="mode_paiement_fields" style="display: none;">
-            <form method="POST" action="/events/subscribe">
+            <form method="POST" action="<?= APP_URL ?>events/subscribe">
                 <input type="hidden" name="eventid" value="<?= $eventid ?>">
                 <input type="hidden" name="price" value="<?= $priceWithReduction ?>">
 

@@ -153,7 +153,7 @@
         </form>
 
         <!--Supprimer son compte-->
-        <form action="/account/delete" method="post">
+        <form action="<?= APP_URL ?>account/delete" method="post">
             <input type="hidden" name="delete_account" value="true">
             <button type="submit">
                 <img src="/assets/delete_icon.png" alt="icone de suppression">
