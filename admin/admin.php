@@ -1,15 +1,15 @@
 <?php
 
 session_start();
+require_once __DIR__ . '/../config/config.php';
 include_once '../api/tools.php';
 
-
 if(!isset($_SESSION['userid'])){
-    header('Location: ../login.php');
+    header('Location: ' . APP_URL . 'login');
     exit();
 }
 if (!(isset($_SESSION['isAdmin']) && $_SESSION['isAdmin'])){
-    header('Location: /admin/panels/unauthorized.html');
+    header('Location: ' . APP_URL);
     exit();
 }
 

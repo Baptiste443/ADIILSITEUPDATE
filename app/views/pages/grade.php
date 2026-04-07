@@ -46,7 +46,7 @@
                         <?php if($grade['image_grade'] == null):?>
                             <img src="/admin/ressources/default_images/grade.webp" alt="Image du grade" />
                         <?php else:?>
-                            <img src="<?= APP_URL ?>uploads/<?php echo $grade['image_grade']; ?>" alt="Image du grade" />
+                            <img src="<?= img_url($grade['image_grade']) ?>" alt="Image du grade" />
                         <?php endif?>
 
                         <!-- Nom du grade -->

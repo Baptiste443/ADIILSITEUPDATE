@@ -61,7 +61,7 @@
             <h3>Mes photos</h3>
             <div class="my-medias">
                 <?php foreach($myMedias as $media): ?>
-                    <img src="<?= APP_URL ?>uploads/<?php echo trim($media['url_media']); ?>" alt="Image Personelle de l'événement">
+                    <img src="<?= img_url(trim($media['url_media'])) ?>" alt="Image Personelle de l'événement">
                 <?php endforeach; ?>
 
                 <form id="add-media" action="<?= APP_URL ?>add_media" method="post" enctype="multipart/form-data">
@@ -87,7 +87,7 @@
         <h3>Collection Generale</h3>
         <div class="general-medias">
             <?php foreach($generalMedias as $media): ?>
-                <img src="<?= APP_URL ?>uploads/<?php echo trim($media['url_media']); ?>" alt="Image de l'événement">
+                <img src="<?= img_url(trim($media['url_media'])) ?>" alt="Image de l'événement">
             <?php endforeach; ?>
         </div>
 

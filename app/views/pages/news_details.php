@@ -5,7 +5,7 @@
         <?php if($news['image_actualite'] == null):?>
             <img src="/admin/ressources/default_images/event.jpg" alt="Image de l'actualite">
         <?php else:?>
-            <img src="<?= APP_URL ?>uploads/<?php echo $news['image_actualite']; ?>" alt="Image de l'actualite">
+            <img src="<?= img_url($news['image_actualite']) ?>" alt="Image de l'actualite">
         <?php endif?>
         
         <h1><?php echo strtoupper($news['titre_actualite']); ?></h1>

@@ -57,5 +57,8 @@ export async function openFileDialog(accept = 'image/*') {
  * @returns {string} The URL of the file.
  */
 export function getFileBucketUrl(filename){
-    return `/api/files/${filename}`;
+    if (filename.startsWith('http://') || filename.startsWith('https://')) {
+        return filename;
+    }
+    return `/uploads/${filename}`;
 }

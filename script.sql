@@ -417,17 +417,17 @@ AS
        -- Les permissions sont stockees sous forme de BIT, on les transforme en 1 ou 0 sous forme d'entiers
        -- Ensuite, on prends la plus grande valeur. Si c'est 0, il n'a pas la permission, si c'est 1, il l'a.
 SELECT MEMBRE.id_membre,
-       MAX(CAST(COALESCE(p_log_role, 0) AS INT))          AS 'Acces aux logs',
-       MAX(CAST(COALESCE(p_boutique_role, 0) AS INT)) AS 'Gestion de la boutique',
-       MAX(CAST(COALESCE(p_reunion_role, 0) AS INT))  AS 'Gestion des reunions',
-       MAX(CAST(COALESCE(p_utilisateur_role, 0) AS INT))AS 'Gestion des utilisateurs',
-       MAX(CAST(COALESCE(p_grade_role, 0) AS INT))        AS 'Gestion des grades',
-       MAX(CAST(COALESCE(p_roles_role, 0) AS INT))        AS 'Gestion des roles',
-       MAX(CAST(COALESCE(p_actualite_role, 0) AS INT))    AS 'Gestion des actualites',
-       MAX(CAST(COALESCE(p_evenements_role, 0) AS INT))   AS 'Gestion des evenements',
-       MAX(CAST(COALESCE(p_comptabilite_role, 0) AS INT)) AS 'Gestion de la comptabilite',
-       MAX(CAST(COALESCE(p_achats_role, 0) AS INT))       AS 'Acces aux achats',
-       MAX(CAST(COALESCE(p_moderation_role, 0) AS INT))   AS 'Moderation'
+       MAX(CAST(COALESCE(p_log_role,          0) AS UNSIGNED)) AS p_log,
+       MAX(CAST(COALESCE(p_boutique_role,     0) AS UNSIGNED)) AS p_boutique,
+       MAX(CAST(COALESCE(p_reunion_role,      0) AS UNSIGNED)) AS p_reunion,
+       MAX(CAST(COALESCE(p_utilisateur_role,  0) AS UNSIGNED)) AS p_utilisateur,
+       MAX(CAST(COALESCE(p_grade_role,        0) AS UNSIGNED)) AS p_grade,
+       MAX(CAST(COALESCE(p_roles_role,        0) AS UNSIGNED)) AS p_role,
+       MAX(CAST(COALESCE(p_actualite_role,    0) AS UNSIGNED)) AS p_actualite,
+       MAX(CAST(COALESCE(p_evenements_role,   0) AS UNSIGNED)) AS p_evenement,
+       MAX(CAST(COALESCE(p_comptabilite_role, 0) AS UNSIGNED)) AS p_comptabilite,
+       MAX(CAST(COALESCE(p_achats_role,       0) AS UNSIGNED)) AS p_achats,
+       MAX(CAST(COALESCE(p_moderation_role,   0) AS UNSIGNED)) AS p_moderation
 FROM MEMBRE
          LEFT JOIN ASSIGNATION ON MEMBRE.id_membre = ASSIGNATION.id_membre
          LEFT JOIN ROLE ON ASSIGNATION.id_role = ROLE.id_role
