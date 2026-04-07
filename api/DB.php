@@ -1,16 +1,28 @@
 <?php
 
+if (!defined('DB_HOST')) {
+    require_once __DIR__ . '/../config/config.php';
+}
+
 class DB
 {
-    private $host = 'localhost';
-    private $port = '3306';
-    private $db = 'sae'; // <- ici
-    private $db_user = 'etu'; // <- ici
-    private $db_pass = 'motdepasse'; // <- ici
+    private $host;
+    private $port;
+    private $db;
+    private $db_user;
+    private $db_pass;
+
+    public function __construct()
+    {
+        $this->host    = DB_HOST;
+        $this->port    = DB_PORT;
+        $this->db      = DB_NAME;
+        $this->db_user = DB_USER;
+        $this->db_pass = DB_PASSWORD;
+    }
 
     public function connect()
     {
-
         $conn = new mysqli($this->host, $this->db_user, $this->db_pass, $this->db, $this->port);
         if ($conn->connect_error) {
             die("Connection failed: " . $conn->connect_error);

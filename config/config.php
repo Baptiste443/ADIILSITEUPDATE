@@ -57,6 +57,18 @@ define('ASSETS_PATH', PUBLIC_PATH . getenv('ASSETS_PATH'));
 // Session
 define('SESSION_LIFETIME', getenv('SESSION_LIFETIME'));
 
+// Résout un chemin d'image : URL externe → tel quel, nom de fichier local → uploads/ (ou api/files/ en fallback)
+function img_url(string $path): string {
+    if (str_starts_with($path, 'http')) return $path;
+    if (file_exists(PUBLIC_PATH . '/uploads/' . $path)) {
+        return '/uploads/' . $path;
+    }
+    if (file_exists(ROOT . '/api/files/' . $path)) {
+        return APP_URL . 'api/files/' . $path;
+    }
+    return '/uploads/' . $path;
+}
+
 // Affichage des erreurs en mode debug
 if (APP_DEBUG) {
     error_reporting(E_ALL);

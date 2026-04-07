@@ -48,7 +48,7 @@
 
     <div id='cart-info'>
         <button>
-            <a href="/cart">
+            <a href="<?= APP_URL ?>cart">
                 <img src="/assets/logo_caddie.png" alt="Logo du panier">
                 <p>Panier (<span id="count"><?=$cart->count();?></span>)</p>
             </a>
@@ -67,7 +67,7 @@
                         <?php if($product['image_article'] == null):?>
                             <img src="/admin/ressources/default_images/boutique.png" alt="Image de l'article" />
                         <?php else:?>
-                            <img src="<?= APP_URL ?>uploads/<?php echo $product['image_article']; ?>" alt="Image de l'article" />
+                            <img src="<?= img_url($product['image_article']) ?>" alt="Image de l'article" />
                         <?php endif?>
                         <h3 title="<?= htmlspecialchars($product['nom_article']) ?>">
                             <?= htmlspecialchars($product['nom_article']) ?>
@@ -82,7 +82,7 @@
                     <div>
                         <p id="stock-status">
                             <?php if ((int)$product['stock_article'] > 0 || (int)$product['stock_article'] < 0): ?>
-                                <a class="addCart" id="add-to-cart-button" href="/cart/add?id=<?= htmlspecialchars($product['id_article']) ?>">
+                                <a class="addCart" id="add-to-cart-button" href="<?= APP_URL ?>cart/add?id=<?= htmlspecialchars($product['id_article']) ?>">
                                     Ajouter au panier
                                 </a>
                             <?php else: ?>

@@ -13,12 +13,6 @@ class AdminController extends Controller
             return;
         }
         
-        $data = [
-            'title' => 'Administration - ADIIL',
-            'isLoggedIn' => true,
-            'isAdmin' => true
-        ];
-        
-        $this->view('admin/dashboard', $data);
+        $this->redirect('admin/admin.php');
     }
 }

@@ -19,7 +19,7 @@ class tools
 
         $name = self::generateUUID() . '.' . pathinfo($_FILES['file']['name'], PATHINFO_EXTENSION);
 
-        if (move_uploaded_file($_FILES['file']['tmp_name'], 'files/' . $name)) {
+        if (move_uploaded_file($_FILES['file']['tmp_name'], UPLOAD_PATH . '/' . $name)) {
             return DB::clean($name);
         }
 
@@ -51,8 +51,8 @@ class tools
     public static function deleteFile($fileName)
     {
 
-        if (file_exists('files/' . $fileName)) {
-            unlink('files/' . $fileName);
+        if (file_exists(UPLOAD_PATH . '/' . $fileName)) {
+            unlink(UPLOAD_PATH . '/' . $fileName);
             return true;
         }
 
