@@ -21,7 +21,7 @@
 
 <div>
     <button id="cart-button">
-        <a href="/grade">
+        <a href="<?= APP_URL ?>grade">
             <img src="/assets/fleche_retour.png" alt="Flèche de retour">
             Retourner aux grades
         </a>
@@ -61,7 +61,7 @@
             <option value="paypal">PayPal</option>
         </select><br><br>
         <div id="carte_credit" class="mode_paiement_fields">
-            <form method="POST" action="/grade/subscribe?id=<?= $id_grade ?>">
+            <form method="POST" action="<?= APP_URL ?>grade/subscribe?id=<?= $id_grade ?>">
                 <input type="hidden" name="mode_paiement" value="carte_credit">
 
                 <label for="numero_carte">Numéro de Carte :</label>
@@ -77,7 +77,7 @@
             </form>
         </div>
         <div id="paypal" class="mode_paiement_fields" style="display: none;">
-            <form method="POST" action="/grade/subscribe?id=<?= $id_grade ?>">
+            <form method="POST" action="<?= APP_URL ?>grade/subscribe?id=<?= $id_grade ?>">
                 <input type="hidden" name="mode_paiement" value="paypal">
 
                 <button type="button" id="paypal-button">Se connecter à PayPal</button><br><br>

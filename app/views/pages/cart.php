@@ -48,7 +48,7 @@
 
     <div>
         <button id="shop-button" >
-            <a href="/shop">
+            <a href="<?= APP_URL ?>shop">
                 <img src="/assets/fleche_retour.png" alt="Fleche de retour">
                 Retourner à la boutique
             </a>
@@ -58,7 +58,7 @@
 
 <?php if (!empty($_SESSION['cart'])) : ?>
 <div id='cart-container'>
-    <form method="POST" action="/cart" id= "form-quantity">
+    <form method="POST" action="<?= APP_URL ?>cart" id= "form-quantity">
     <table>
             <thead>
                 <tr>
@@ -80,7 +80,7 @@
                     <td><input type='text' name="cart[quantity][<?=$product['id_article']?>]" value="<?=$_SESSION['cart'][$product['id_article']]?>" onkeydown="pressEnter(event)"></td>
                     <td><?= number_format(htmlspecialchars($product['prix_article'] * $_SESSION['cart'][$product['id_article']]), 2, ',', ' ') ?> €</td>  
                     <td>
-                        <a href="/cart?del=<?= $product['id_article'] ?>">Supprimer</a>
+                        <a href="<?= APP_URL ?>cart?del=<?= $product['id_article'] ?>">Supprimer</a>
                     </td>
                 </tr>
                 <?php endforeach; ?>
@@ -106,7 +106,7 @@
     </form>
 </div>
 <div>
-    <form class="subscription" action="/order" method="post">
+    <form class="subscription" action="<?= APP_URL ?>order" method="post">
         <?php if (isset($_SESSION['cart'])): ?>
             <input type="hidden" name="cart" value="<?= htmlspecialchars(json_encode($_SESSION['cart'], JSON_UNESCAPED_UNICODE)) ?>">
         <?php endif; ?>

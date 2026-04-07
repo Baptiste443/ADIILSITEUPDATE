@@ -20,7 +20,7 @@
         <p style="color: red; text-align: center; margin: 20px 0;"><?php echo htmlspecialchars($error); ?></p>
     <?php endif; ?>
 
-    <form method="POST" action="/signin" class="login-form">
+    <form method="POST" action="<?= APP_URL ?>signin" class="login-form">
         <h1>S'inscrire</h1>
 
         <label for="mail">Prénom :</label>

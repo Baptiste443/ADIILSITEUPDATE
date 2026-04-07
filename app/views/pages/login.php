@@ -22,7 +22,7 @@
     <?php endif; ?>
 
     <!-- Formulaire de connexion -->
-    <form method="POST" action="/login" class="login-form">
+    <form method="POST" action="<?= APP_URL ?>login" class="login-form">
         <h1>Connexion</h1>
         <label for="mail">Adresse Mail :</label>
         <input type="email" name="mail" required>
@@ -33,7 +33,7 @@
         <button type="submit">Se connecter</button>
     </form>
 
-    <form method="GET" action="/signin" id="create-account">
+    <form method="GET" action="<?= APP_URL ?>signin" id="create-account">
         <h2>Pas encore de compte ?</h2>
         <button type="submit">Créez en un</button>
     </form>

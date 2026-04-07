@@ -23,7 +23,7 @@
 
 <div>
     <button id="cart-button" >
-        <a href="/cart">
+        <a href="<?= APP_URL ?>cart">
             <img src="/assets/fleche_retour.png" alt="Fleche de retour">
             Retourner au panier
         </a>
@@ -70,7 +70,7 @@
         </select><br><br>
         
         <div id="carte_credit" class="mode_paiement_fields">
-            <form method="POST" action="/order">
+            <form method="POST" action="<?= APP_URL ?>order">
                 <input type="hidden" name="mode_paiement" value="carte_credit">
 
                 <label for="numero_carte">Numéro de Carte :</label>
@@ -87,7 +87,7 @@
         </div>
         
         <div id="paypal" class="mode_paiement_fields" style="display: none;">
-            <form method="POST" action="/order">
+            <form method="POST" action="<?= APP_URL ?>order">
                 <input type="hidden" name="mode_paiement" value="paypal">
 
                 <button type="button" id="paypal-button">Se connecter à PayPal</button><br><br>

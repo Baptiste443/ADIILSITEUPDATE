@@ -30,7 +30,7 @@
                 <?php if($isSubscribed): ?>
                     <button class="subscription" id="passed_subscription">Inscrit</button>
                 <?php else: ?>
-                    <form class="subscription" action="/event_subscription" method="post">
+                    <form class="subscription" action="<?= APP_URL ?>event_subscription" method="post">
                         <input type="text" name="eventid" value="<?php echo $eventId ?>" hidden>
                         <button type="submit">Inscription</button>
                     </form>
@@ -64,7 +64,7 @@
                     <img src="/api/files/<?php echo trim($media['url_media']); ?>" alt="Image Personelle de l'événement">
                 <?php endforeach; ?>
 
-                <form id="add-media" action="/add_media" method="post" enctype="multipart/form-data">
+                <form id="add-media" action="<?= APP_URL ?>add_media" method="post" enctype="multipart/form-data">
                     <label for="file-picker">
                         <img src="/assets/add_media.png" alt="Ajouter un média">
                     </label>
@@ -74,7 +74,7 @@
                     <button type="submit" style="display:none;">Envoyer</button>
                 </form>
 
-                <form id="open-gallery" action="/gallery" method="get">
+                <form id="open-gallery" action="<?= APP_URL ?>gallery" method="get">
                     <label for="open-gallery-button">
                         <img src="/assets/explore_gallery.png" alt="Voir ma galerie entière">
                     </label>

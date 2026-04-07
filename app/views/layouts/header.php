@@ -1,4 +1,4 @@
-<link rel="shortcut icon" href="/admin/ressources/favicon.png" type="image/x-icon">
+<link rel="shortcut icon" href="<?= APP_URL ?>admin/ressources/favicon.png" type="image/x-icon">
 
 <?php
     // Session déjà démarrée dans index.php
@@ -9,52 +9,52 @@
 
 <!-- HEADER -->
 <header>
-    <a id="accueil" href="/">
-        <img src="/assets/logo.png" alt="Logo de l'ADIIL">
+    <a id="accueil" href="<?= APP_URL ?>">
+        <img src="<?= APP_URL ?>assets/logo.png" alt="Logo de l'ADIIL">
     </a>
     <nav>
         <ul>
             <li>
-                <a href="/events">Événements</a>
+                <a href="<?= APP_URL ?>events">Événements</a>
             </li>
             <li>
-                <a href="/news">Actualités</a>
+                <a href="<?= APP_URL ?>news">Actualités</a>
             </li>
             <li>
-                <a href="/shop">Boutique</a>
+                <a href="<?= APP_URL ?>shop">Boutique</a>
             </li>
             <li>
-                <a href="/grade">Grades</a>
+                <a href="<?= APP_URL ?>grade">Grades</a>
             </li>
-            
+
             <?php if ($isUserLoggedIn): ?>
                 <li>
-                    <a href="/agenda">Agenda</a>
+                    <a href="<?= APP_URL ?>agenda">Agenda</a>
                 </li>
             <?php endif; ?>
 
             <li>
-                <a href="/about">À propos</a>
+                <a href="<?= APP_URL ?>about">À propos</a>
             </li>
 
             <?php if ($isUserLoggedIn): ?>
                 <li>
-                    <a href="/account">Mon compte</a>
+                    <a href="<?= APP_URL ?>account">Mon compte</a>
                 </li>
 
                 <?php if ($isAdmin): ?>
                   <li>
-                      <a id="header_admin" href="/admin/admin.php">Panel Admin</a>
+                      <a id="header_admin" href="<?= APP_URL ?>admin/admin.php">Panel Admin</a>
                   </li>
                 <?php endif; ?>
 
             <?php else: ?>
                 <li>
-                    <a href="/login">Se connecter</a>
+                    <a href="<?= APP_URL ?>login">Se connecter</a>
                 </li>
             <?php endif; ?>
 
-      
+
         </ul>
     </nav>
 </header>

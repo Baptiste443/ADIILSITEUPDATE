@@ -2,8 +2,8 @@
 <footer>
     <div>
         <a>Nous contacter</a>
-        <a href="/about.php">Nous rejoindre</a>
-        <a href="/news.php">Le département</a>
+        <a href="<?= APP_URL ?>about">Nous rejoindre</a>
+        <a href="<?= APP_URL ?>news">Le département</a>
         <a>Mentions légales</a>
     </div>
     <h2>ADIIL</h2>

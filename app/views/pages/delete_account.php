@@ -23,12 +23,12 @@
             <br><br>
             <ul>
                 <li>
-                    <form action="/account/delete" method="POST">
+                    <form action="<?= APP_URL ?>account/delete" method="POST">
                         <button id="confirmDelete" name="delete_account_valid" value="true" disabled>Valider</button>
                     </form>
                 </li>
                 <li>
-                    <button id="cancelDelete" onclick="window.location.href='/account'">Revenir en arrière</button>
+                    <button id="cancelDelete" onclick="window.location.href='<?= APP_URL ?>account'">Revenir en arrière</button>
                 </li>
             </ul>
         </div>

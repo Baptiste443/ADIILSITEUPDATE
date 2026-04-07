@@ -20,7 +20,7 @@
 
 <section class="user-gallery">
 
-    <a href="/events/details/<?= $eventid ?>" class="back-arrow">
+    <a href="<?= APP_URL ?>events/details/<?= $eventid ?>" class="back-arrow">
         &#8592;<span>Retour</span>
     </a>
     <h1>MA GALLERIE</h1>
@@ -28,7 +28,7 @@
 
     <div class="my-medias">
 
-            <form id="add-media" action="/gallery/add" method="post" enctype="multipart/form-data">
+            <form id="add-media" action="<?= APP_URL ?>gallery/add" method="post" enctype="multipart/form-data">
                 <label for="file-picker">
                     <img src="/assets/add_media.png" alt="Ajouter un média">
                 </label>
@@ -44,7 +44,7 @@
                     <img src="/api/files/<?= trim($media['url_media']); ?>" alt="Image Personnelle de l'événement">
                     <div class="delete-icon">
 
-                        <form class="delete-media" action="/gallery/delete" method="post">
+                        <form class="delete-media" action="<?= APP_URL ?>gallery/delete" method="post">
                             <label for="del-media">
                                 <img src="/assets/delete_icon.png" alt="poubelle">
                             </label>
