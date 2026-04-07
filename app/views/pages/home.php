@@ -62,7 +62,7 @@ extract($data);
                             <img src="/admin/ressources/default_images/user.jpg" alt="Profile Picture"
                             class="profile_picture">
                         <?php else:?>
-                            <img src="/api/files/<?php echo $pod['pp_membre'];?>" alt="Profile Picture"
+                            <img src="<?= APP_URL ?>uploads/<?php echo $pod['pp_membre'];?>" alt="Profile Picture"
                                 class="profile_picture">
                         <?php endif?>
                         <?php echo $pod['xp_membre'];?> xp

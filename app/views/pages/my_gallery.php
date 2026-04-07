@@ -41,7 +41,7 @@
 
            <?php foreach($medias as $media): ?>
                 <div class="media-container">
-                    <img src="/api/files/<?= trim($media['url_media']); ?>" alt="Image Personnelle de l'événement">
+                    <img src="<?= APP_URL ?>uploads/<?= trim($media['url_media']); ?>" alt="Image Personnelle de l'événement">
                     <div class="delete-icon">
 
                         <form class="delete-media" action="<?= APP_URL ?>gallery/delete" method="post">
