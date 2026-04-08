@@ -25,3 +25,6 @@ Thumbs.db
 ./api/files/
 /public/uploads/*
 !/public/uploads/.gitkeep
+
+# Wiki local
+/wiki/
