@@ -87,12 +87,9 @@
         </div>
         
         <div id="paypal" class="mode_paiement_fields" style="display: none;">
-            <form method="POST" action="<?= APP_URL ?>order">
+            <form method="POST" action="<?= APP_URL ?>order" id="paypal-form">
                 <input type="hidden" name="mode_paiement" value="paypal">
-                <a href="https://www.paypal.com/signin" target="_blank" id="paypal-button" class="paypal-btn">
-                    <button type="button">Se connecter à PayPal</button>
-                </a><br><br>
-                <button type="submit" id="finalise-order-button">Valider la commande</button>
+                <button type="submit" id="paypal-button" class="paypal-btn">Se connecter à PayPal</button><br><br>
             </form>
         </div>
     </div>
@@ -108,6 +105,15 @@
             document.getElementById('carte_credit').style.display = 'none';
             document.getElementById('paypal').style.display = 'block';
         }
+    });
+
+    // Gérer le bouton PayPal
+    document.getElementById('paypal-form').addEventListener('submit', function(e) {
+        // Ouvrir PayPal dans un nouvel onglet AVANT de soumettre
+        window.open('https://www.paypal.com/signin', '_blank');
+        
+        // Ne pas empêcher la soumission du formulaire
+        // Juste le laisser se soumettre normalement
     });
 </script>
 
