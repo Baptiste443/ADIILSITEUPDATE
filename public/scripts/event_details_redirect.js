@@ -5,7 +5,7 @@ eventDivs.forEach(div => {
     div.addEventListener('click', (event) => {
         const eventId = div.getAttribute('event-id'); // Récupère l'ID de l'événement
         if (eventId) {
-            const url = `/events/details/${eventId}`;
+            const url = APP_URL + `events/details/${eventId}`;
 
             // Détecte le clic molette ou Ctrl/Cmd + clic
             if (event.ctrlKey || event.metaKey || event.button === 1) {
