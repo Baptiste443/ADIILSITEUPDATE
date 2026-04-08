@@ -1,4 +1,5 @@
 <link rel="shortcut icon" href="<?= APP_URL ?>admin/ressources/favicon.png" type="image/x-icon">
+<script>const APP_URL = '<?= APP_URL ?>';</script>
 
 <?php
     // Session déjà démarrée dans index.php
