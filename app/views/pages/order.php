@@ -89,9 +89,9 @@
         <div id="paypal" class="mode_paiement_fields" style="display: none;">
             <form method="POST" action="<?= APP_URL ?>order">
                 <input type="hidden" name="mode_paiement" value="paypal">
-
-                <button type="button" id="paypal-button">Se connecter à PayPal</button><br><br>
-                    
+                <a href="https://www.paypal.com/signin" target="_blank" id="paypal-button" class="paypal-btn">
+                    <button type="button">Se connecter à PayPal</button>
+                </a><br><br>
                 <button type="submit" id="finalise-order-button">Valider la commande</button>
             </form>
         </div>

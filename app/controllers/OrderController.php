@@ -35,6 +35,19 @@ class OrderController extends Controller
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mode_paiement']) && !empty($_POST['mode_paiement'])) {
             $mode_paiement = $_POST['mode_paiement'];
             
+            // Vérifier si c'est un paiement PayPal avec un order ID valide
+            if ($mode_paiement === 'paypal' && isset($_POST['paypal_order_id']) && !empty($_POST['paypal_order_id'])) {
+                // Vérifier le paiement auprès de PayPal (optionnel mais recommandé)
+                $paypal_order_id = $_POST['paypal_order_id'];
+                error_log("PayPal Order ID reçu: " . $paypal_order_id);
+            } else if ($mode_paiement === 'paypal' && (!isset($_POST['paypal_order_id']) || empty($_POST['paypal_order_id']))) {
+                // Le paiement PayPal n'a pas été complété
+                $_SESSION['message'] = "Le paiement PayPal n'a pas pu être complété.";
+                $_SESSION['message_type'] = "error";
+                $this->redirect('/order');
+                return;
+            }
+            
             // Récupérer les produits du panier
             $cart = $_SESSION['cart'];
             $product_ids = array_keys($cart);

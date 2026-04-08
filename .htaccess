@@ -1,5 +1,11 @@
 RewriteEngine On
-RewriteCond %{REQUEST_URI} !^/public
-RewriteCond %{REQUEST_URI} !/admin/
-RewriteCond %{REQUEST_URI} !/api/
-RewriteRule ^(.*)$ public/$1 [L]
+
+# Exclure /public de la réécriture
+RewriteCond %{REQUEST_URI} !^/public/
+# Exclure /admin/ de la réécriture
+RewriteCond %{REQUEST_URI} !^/admin/
+# Exclure /api/ de la réécriture
+RewriteCond %{REQUEST_URI} !^/api/
+
+# Rediriger vers /public/ avec le chemin original
+RewriteRule ^(?!public/)(.*)$ public/$1 [L]
