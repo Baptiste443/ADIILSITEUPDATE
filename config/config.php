@@ -61,12 +61,12 @@ define('SESSION_LIFETIME', getenv('SESSION_LIFETIME'));
 function img_url(string $path): string {
     if (str_starts_with($path, 'http')) return $path;
     if (file_exists(PUBLIC_PATH . '/uploads/' . $path)) {
-        return '/uploads/' . $path;
+        return APP_URL . 'uploads/' . $path;
     }
     if (file_exists(ROOT . '/api/files/' . $path)) {
         return APP_URL . 'api/files/' . $path;
     }
-    return '/uploads/' . $path;
+    return APP_URL . 'uploads/' . $path;
 }
 
 // Affichage des erreurs en mode debug
